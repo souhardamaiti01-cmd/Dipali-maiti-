@@ -225,7 +225,10 @@ fun CallsScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.action_prepare_script))
+                                    Text(
+                                        text = "Prepare Script",
+                                        maxLines = 1,
+                                    )
                                 }
                             }
                             if (prepPhone.isNotBlank()) {

@@ -50,6 +50,13 @@ jobs:
             echo "Generated temporary debug.keystore"
           fi
 
+      - name: Verify Firebase config exists
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error::app/google-services.json is missing! Add it to app/google-services.json in your repo so Firebase initializes properly."
+            exit 1
+          fi
+
       - name: Build Debug APK
         run: |
           if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
