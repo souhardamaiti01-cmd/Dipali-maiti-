@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">Kotha AI</string>
+    <string name="app_tagline">Your Bengali &amp; English Voice Assistant</string>
+
+    <string name="nav_assistant">Voice</string>
+    <string name="nav_calls">Calls</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="status_ready">Tap the mic and ask anything</string>
+    <string name="status_listening">Listening…</string>
+    <string name="status_thinking">Thinking…</string>
+    <string name="status_speaking">Speaking…</string>
+    <string name="status_error">Something went wrong</string>
+
+    <string name="input_hint">Ask Kotha AI or say a name to call…</string>
+    <string name="cd_mic_start">Start voice input</string>
+    <string name="cd_mic_stop">Stop listening</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_speak_reply">Read reply aloud</string>
+    <string name="cd_stop_speaking">Stop speaking</string>
+    <string name="cd_copy_text">Copy text</string>
+    <string name="cd_call_now">Place phone call</string>
+    <string name="cd_send_sms">Draft SMS message</string>
+    <string name="cd_call_info">How Android calling works</string>
+    <string name="cd_clear_chat">Clear conversation</string>
+    <string name="cd_add_contact">Add quick contact</string>
+    <string name="cd_delete_contact">Remove quick contact</string>
+    <string name="cd_open_dialer">Open dialer</string>
+
+    <string name="action_call_now">Call Now</string>
+    <string name="action_open_dialer">Open Dialer</string>
+    <string name="action_draft_sms">Draft SMS</string>
+    <string name="action_speak_script">Hear Script</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_prepare_script">Prepare Call Script</string>
+    <string name="action_import_contacts">Load Contacts</string>
+    <string name="action_add_quick_contact">Save Contact</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_clear_history">Clear Local History</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_got_it">Got it</string>
+
+    <string name="call_card_title">Call Ready</string>
+    <string name="call_card_script_label">Ready-to-say script</string>
+    <string name="call_card_sms_label">Backup SMS draft</string>
+    <string name="call_card_no_number">No phone number saved yet. Open dialer or enter a number below.</string>
+    <string name="call_limit_banner">Android blocks apps from talking inside cellular calls. Kotha AI dials for you and prepares your script.</string>
+
+    <string name="sheet_call_info_title">How Kotha AI Handles Calls</string>
+    <string name="sheet_call_info_body">Android protects active cellular phone call audio so no third-party app can listen in or speak directly to the other person on the line.\n\nInstead, Kotha AI helps you like a smart voice assistant:\n• Listens in Bengali, Banglish, or English\n• Finds matching contacts or phone numbers\n• Opens the dialer or places the call directly\n• Writes a natural talking script you can say or send as an SMS</string>
+
+    <string name="error_mic_permission">Microphone permission is needed for voice commands. You can still type below.</string>
+    <string name="error_speech_unavailable">Voice recognition is unavailable on this device. Please type your command instead.</string>
+    <string name="error_no_speech_heard">I did not catch that. Please tap the mic and try again.</string>
+    <string name="error_call_permission">Allow Phone permission in Settings to dial directly, or switch to Open Dialer mode.</string>
+    <string name="error_empty_number">Please enter a valid phone number first.</string>
+    <string name="error_no_dialer">No phone dialer app was found on this device.</string>
+    <string name="error_no_sms_app">No messaging app was found on this device.</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="history_cleared">Local history cleared</string>
+</resources>
