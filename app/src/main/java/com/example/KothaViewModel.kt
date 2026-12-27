@@ -96,6 +96,9 @@ class KothaViewModel(application: Application) : AndroidViewModel(application) {
     private val _showCallInfoSheet = MutableStateFlow(false)
     val showCallInfoSheet: StateFlow<Boolean> = _showCallInfoSheet.asStateFlow()
 
+    private val _debugAppCheckToken = MutableStateFlow<String?>(null)
+    val debugAppCheckToken: StateFlow<String?> = _debugAppCheckToken.asStateFlow()
+
     private val _snackbarEvents = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val snackbarEvents: SharedFlow<String> = _snackbarEvents.asSharedFlow()
 
@@ -146,6 +149,11 @@ class KothaViewModel(application: Application) : AndroidViewModel(application) {
     init {
         voiceEngine.setSpeechRate(settings.value.speechRate)
         refreshDeviceContactsIfAllowed()
+        refreshDebugAppCheckToken()
+    }
+
+    fun refreshDebugAppCheckToken() {
+        _debugAppCheckToken.value = readCurrentDebugAppCheckToken(appContext)
     }
 
     private fun readPermissions(): PermissionSnapshot = PermissionSnapshot(
@@ -161,6 +169,9 @@ class KothaViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectTab(tab: AppTab) {
         _selectedTab.value = tab
+        if (tab == AppTab.SETTINGS) {
+            refreshDebugAppCheckToken()
+        }
     }
 
     fun showCallInfo(visible: Boolean) {
@@ -339,7 +350,13 @@ class KothaViewModel(application: Application) : AndroidViewModel(application) {
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "AI command failed", e)
-                val msg = e.localizedMessage ?: "Failed to connect to Gemini AI."
+                refreshDebugAppCheckToken()
+                val rawMsg = e.localizedMessage ?: "Failed to connect to Gemini AI."
+                val msg = if (rawMsg.contains("App Check", ignoreCase = true) && BuildConfig.DEBUG) {
+                    "$rawMsg Open Settings → Debug App Check Token to copy and add this phone's token in Firebase Console."
+                } else {
+                    rawMsg
+                }
                 _voicePhase.value = VoicePhase.IDLE
                 _errorBanner.value = msg
                 dao.insertMessage(MessageEntity(sender = MessageSender.SYSTEM_ERROR.name, text = msg))

@@ -92,6 +92,7 @@ private fun KothaApp(
     val errorBanner by viewModel.errorBanner.collectAsStateWithLifecycle()
     val permissions by viewModel.permissions.collectAsStateWithLifecycle()
     val showCallInfoSheet by viewModel.showCallInfoSheet.collectAsStateWithLifecycle()
+    val debugAppCheckToken by viewModel.debugAppCheckToken.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
     var lastRequestedPermission by remember { mutableStateOf<String?>(null) }
@@ -289,6 +290,8 @@ private fun KothaApp(
                     AppTab.SETTINGS -> SettingsScreen(
                         settings = settings,
                         permissions = permissions,
+                        debugAppCheckToken = debugAppCheckToken,
+                        onCopiedNotice = { viewModel.notify("Debug token copied") },
                         onLanguageChange = viewModel::setLanguage,
                         onAutoSpeakChange = viewModel::setAutoSpeak,
                         onDirectCallChange = viewModel::setDirectCallEnabled,
